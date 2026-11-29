@@ -1,0 +1,6 @@
+{% extends 'base.html' %}{% block title %}Daftar{% endblock %}
+{% block content %}<div class="card narrow"><h1>Registrasi Pelanggan</h1>
+<form method="post"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<label>Nama lengkap</label><input name="nama" required><label>Username</label><input name="username" required>
+<label>Password (min. 6 karakter)</label><input type="password" name="password" minlength="6" required>
+<p><button class="btn">Daftar</button> <a href="{{ url_for('login') }}">Sudah punya akun</a></p></form></div>{% endblock %}

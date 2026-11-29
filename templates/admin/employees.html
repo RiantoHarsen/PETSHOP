@@ -1,0 +1,7 @@
+{% extends 'base.html' %}{% block title %}Data Karyawan{% endblock %}
+{% block content %}<h1>Data Karyawan</h1><p><a class="btn" href="{{ url_for('emp_form') }}">+ Tambah Karyawan</a></p>
+<table><tr><th>NIP</th><th>Nama</th><th>Username</th><th>Jabatan</th><th>Telepon</th><th>Alamat</th><th></th></tr>
+{% for r in rows %}<tr><td>{{ r.nip }}</td><td>{{ r.nama }}</td><td>{{ r.username }}</td><td>{{ r.jabatan }}</td><td>{{ r.telepon }}</td><td>{{ r.alamat }}</td>
+<td class="actions"><a class="btn sm sec" href="{{ url_for('emp_form', eid=r.id) }}">Edit</a>
+<form class="inline" method="post" action="{{ url_for('emp_delete', eid=r.id) }}" onsubmit="return confirm('Hapus karyawan beserta akunnya?')"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="btn sm red">Hapus</button></form></td></tr>
+{% else %}<tr><td colspan="7">Belum ada karyawan.</td></tr>{% endfor %}</table>{% endblock %}

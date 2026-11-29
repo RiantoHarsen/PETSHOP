@@ -1,0 +1,6 @@
+{% extends 'base.html' %}{% block title %}Struk {{ o.kode }}{% endblock %}
+{% block content %}<p class="no-print"><button class="btn" onclick="window.print()">🖨 Cetak</button> <a class="btn sec" href="{{ url_for('staff_order_detail', oid=o.id) }}">Kembali</a></p>
+<div class="receipt"><h2>🐾 PETSHOP</h2><div style="text-align:center">Toko Pakan Hewan Peliharaan</div><hr>
+<div>No   : {{ o.kode }}</div><div>Tgl  : {{ o.created_at }}</div><div>Plg  : {{ o.pelanggan }}</div><div>Kasir: {{ o.pengecek or me.nama }}</div><hr>
+{% for i in items %}<div>{{ i.nama }}</div><div class="row"><span>{{ i.qty }} x {{ i.harga|rp }}</span><span>{{ (i.qty*i.harga)|rp }}</span></div>{% endfor %}<hr>
+<div class="row"><b>TOTAL</b><b>{{ o.total|rp }}</b></div><hr><div style="text-align:center">Terima kasih atas kunjungan Anda!</div></div>{% endblock %}

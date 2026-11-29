@@ -1,0 +1,7 @@
+{% extends 'base.html' %}{% block title %}Belanja{% endblock %}
+{% block content %}<h1>Cari Pakan Hewan</h1>
+<form class="bar" method="get"><input name="q" value="{{ kw }}" placeholder="Cari nama barang atau merek..."><select name="hewan"><option value="">Semua hewan</option>{% for h in HEWAN %}<option {{ 'selected' if h==hw }}>{{ h }}</option>{% endfor %}</select><button class="btn">Cari</button></form>
+<div class="grid">{% for p in rows %}<div class="card prod"><span class="tag">{{ p.hewan }}</span><h3>{{ p.nama }}</h3><div class="mut">{{ p.merek }} · {{ p.berat }}</div><p class="mut">{{ p.deskripsi }}</p>
+<div class="price">{{ p.harga|rp }}</div><div class="mut">Stok: {{ p.stok }}</div>
+{% if p.stok>0 %}<form method="post" action="{{ url_for('cart_add', pid=p.id) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="number" name="qty" value="1" min="1" max="{{ p.stok }}"><button class="btn sm">+ Keranjang</button></form>{% else %}<span class="tag st-Dibatalkan">Stok habis</span>{% endif %}</div>
+{% else %}<p>Barang tidak ditemukan.</p>{% endfor %}</div>{% endblock %}

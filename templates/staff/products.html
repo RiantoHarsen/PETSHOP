@@ -1,0 +1,8 @@
+{% extends 'base.html' %}{% block title %}Data Barang{% endblock %}
+{% block content %}<h1>Data Barang (Pakan Hewan)</h1>
+<form class="bar" method="get"><input name="q" value="{{ kw }}" placeholder="Cari nama / kode / merek"><select name="hewan"><option value="">Semua hewan</option>{% for h in HEWAN %}<option {{ 'selected' if h==hw }}>{{ h }}</option>{% endfor %}</select><button class="btn">Cari</button><a class="btn sec" href="{{ url_for('product_form') }}">+ Tambah Barang</a></form>
+<table><tr><th>Kode</th><th>Nama</th><th>Merek</th><th>Hewan</th><th>Berat</th><th class="r">Harga</th><th class="r">Stok</th><th></th></tr>
+{% for p in rows %}<tr><td>{{ p.kode }}</td><td>{{ p.nama }}</td><td>{{ p.merek }}</td><td>{{ p.hewan }}</td><td>{{ p.berat }}</td><td class="r">{{ p.harga|rp }}</td><td class="r">{{ p.stok }}</td>
+<td class="actions"><a class="btn sm sec" href="{{ url_for('product_form', pid=p.id) }}">Edit</a>
+<form class="inline" method="post" action="{{ url_for('product_delete', pid=p.id) }}" onsubmit="return confirm('Hapus barang ini?')"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="btn sm red">Hapus</button></form></td></tr>
+{% else %}<tr><td colspan="8">Tidak ada data.</td></tr>{% endfor %}</table>{% endblock %}

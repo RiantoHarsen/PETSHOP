@@ -1,0 +1,4 @@
+{% extends 'base.html' %}{% block title %}Pesanan Saya{% endblock %}
+{% block content %}<h1>Pesanan Saya</h1><table><tr><th>Kode</th><th>Tanggal</th><th class="r">Total</th><th>Status</th><th></th></tr>
+{% for o in rows %}<tr><td>{{ o.kode }}</td><td>{{ o.created_at }}</td><td class="r">{{ o.total|rp }}</td><td><span class="tag st-{{ o.status }}">{{ o.status }}</span></td><td><a class="btn sm sec" href="{{ url_for('my_order_detail', oid=o.id) }}">Detail</a></td></tr>
+{% else %}<tr><td colspan="5">Belum ada pesanan.</td></tr>{% endfor %}</table>{% endblock %}

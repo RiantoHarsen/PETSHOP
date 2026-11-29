@@ -1,0 +1,6 @@
+{% extends 'base.html' %}{% block title %}Detail Pesanan{% endblock %}
+{% block content %}<h1>Pesanan {{ o.kode }}</h1><div class="card"><p>Tanggal: {{ o.created_at }} · Status: <span class="tag st-{{ o.status }}">{{ o.status }}</span></p>
+<table><tr><th>Barang</th><th class="r">Harga</th><th class="r">Qty</th><th class="r">Subtotal</th></tr>
+{% for i in items %}<tr><td>{{ i.nama }}</td><td class="r">{{ i.harga|rp }}</td><td class="r">{{ i.qty }}</td><td class="r">{{ (i.harga*i.qty)|rp }}</td></tr>{% endfor %}
+<tr><th colspan="3" class="r">Total</th><th class="r">{{ o.total|rp }}</th></tr></table>
+<p class="mut">Pesanan akan dicek oleh karyawan. Struk dicetak oleh karyawan di toko.</p><a class="btn sec" href="{{ url_for('my_orders') }}">Kembali</a></div>{% endblock %}

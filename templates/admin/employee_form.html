@@ -1,0 +1,10 @@
+{% extends 'base.html' %}{% block title %}Form Karyawan{% endblock %}
+{% block content %}{% set f = request.form %}<h1>{{ 'Edit' if e else 'Tambah' }} Karyawan</h1><div class="card form-w"><form method="post"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<label>NIP</label><input name="nip" value="{{ e.nip if e else f.nip }}" required>
+<label>Nama</label><input name="nama" value="{{ e.nama if e else f.nama }}" required>
+<label>Username login</label><input name="username" value="{{ e.username if e else f.username }}" required>
+<label>Password {% if e %}(kosongkan jika tidak diganti){% endif %}</label><input type="password" name="password" minlength="6" {{ '' if e else 'required' }}>
+<label>Jabatan</label><input name="jabatan" value="{{ e.jabatan if e else f.jabatan }}">
+<label>Telepon</label><input name="telepon" value="{{ e.telepon if e else f.telepon }}">
+<label>Alamat</label><textarea name="alamat" rows="2">{{ e.alamat if e else f.alamat }}</textarea>
+<p><button class="btn">Simpan</button> <a class="btn sec" href="{{ url_for('emp_list') }}">Batal</a></p></form></div>{% endblock %}

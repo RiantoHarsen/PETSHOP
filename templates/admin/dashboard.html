@@ -1,0 +1,8 @@
+{% extends 'base.html' %}{% block title %}Dashboard Admin{% endblock %}
+{% block content %}<h1>Dashboard Admin</h1><div class="grid">
+<div class="card"><div class="mut">Admin</div><div class="stat">{{ stats.get('admin',0) }}</div></div>
+<div class="card"><div class="mut">Karyawan</div><div class="stat">{{ stats.get('karyawan',0) }}</div></div>
+<div class="card"><div class="mut">Pelanggan</div><div class="stat">{{ stats.get('pelanggan',0) }}</div></div>
+<div class="card"><div class="mut">Barang</div><div class="stat">{{ n_products }}</div></div>
+<div class="card"><div class="mut">Pesanan</div><div class="stat">{{ n_orders }}</div></div></div>
+<p>Tugas admin: kelola <a href="{{ url_for('users_list') }}">data user</a> dan <a href="{{ url_for('emp_list') }}">data karyawan</a>.</p>{% endblock %}

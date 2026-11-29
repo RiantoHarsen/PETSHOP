@@ -1,0 +1,9 @@
+{% extends 'base.html' %}{% block title %}Form User{% endblock %}
+{% block content %}<h1>{{ 'Edit' if u else 'Tambah' }} User</h1><div class="card form-w"><form method="post"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<label>Username</label><input name="username" value="{{ u.username if u else request.form.username }}" required>
+<label>Nama</label><input name="nama" value="{{ u.nama if u else request.form.nama }}" required>
+<label>Role</label>{% if u and u.role=='karyawan' %}<input value="karyawan (ubah lewat Data Karyawan)" disabled>
+{% elif u and u.id==me.id %}<input value="admin (akun Anda)" disabled>
+{% else %}<select name="role"><option value="pelanggan" {{ 'selected' if u and u.role=='pelanggan' }}>pelanggan</option><option value="admin" {{ 'selected' if u and u.role=='admin' }}>admin</option></select>{% endif %}
+<label>Password {% if u %}(kosongkan jika tidak diganti){% endif %}</label><input type="password" name="password" {{ '' if u else 'required' }} minlength="6">
+<p><button class="btn">Simpan</button> <a class="btn sec" href="{{ url_for('users_list') }}">Batal</a></p></form></div>{% endblock %}

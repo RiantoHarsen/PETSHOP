@@ -1,0 +1,6 @@
+{% extends 'base.html' %}{% block title %}Dashboard Karyawan{% endblock %}
+{% block content %}<h1>Dashboard Karyawan</h1><div class="grid">
+<div class="card"><div class="mut">Jenis barang</div><div class="stat">{{ n_products }}</div></div>
+<div class="card"><div class="mut">Pesanan menunggu dicek</div><div class="stat">{{ n_pending }}</div><a href="{{ url_for('staff_orders', status='Menunggu') }}">Lihat</a></div></div>
+<h3>Stok menipis (≤ 10)</h3><table><tr><th>Kode</th><th>Nama</th><th>Stok</th></tr>
+{% for p in low %}<tr><td>{{ p.kode }}</td><td>{{ p.nama }}</td><td>{{ p.stok }}</td></tr>{% else %}<tr><td colspan="3">Semua stok aman.</td></tr>{% endfor %}</table>{% endblock %}

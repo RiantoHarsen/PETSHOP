@@ -1,0 +1,9 @@
+{% extends 'base.html' %}{% block title %}Keranjang{% endblock %}
+{% block content %}<h1>Keranjang Belanja</h1>{% if items %}
+<table><tr><th>Barang</th><th class="r">Harga</th><th>Qty</th><th class="r">Subtotal</th><th></th></tr>
+{% for p,qty in items %}<tr><td>{{ p.nama }}<div class="mut">stok {{ p.stok }}</div></td><td class="r">{{ p.harga|rp }}</td>
+<td><form class="inline" method="post" action="{{ url_for('cart_update', pid=p.id) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="number" name="qty" value="{{ qty }}" min="0" max="{{ p.stok }}" style="width:70px"> <button class="btn sm sec">Ubah</button></form></td>
+<td class="r">{{ (p.harga*qty)|rp }}</td><td><form class="inline" method="post" action="{{ url_for('cart_remove', pid=p.id) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="btn sm red">Hapus</button></form></td></tr>{% endfor %}
+<tr><th colspan="3" class="r">Total</th><th class="r">{{ total|rp }}</th><th></th></tr></table>
+<form method="post" action="{{ url_for('checkout') }}" style="margin-top:14px"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="btn">✅ Checkout</button> <a class="btn sec" href="{{ url_for('shop') }}">Lanjut belanja</a></form>
+{% else %}<div class="card">Keranjang kosong. <a href="{{ url_for('shop') }}">Mulai belanja</a></div>{% endif %}{% endblock %}

@@ -1,0 +1,11 @@
+{% extends 'base.html' %}{% block title %}Form Barang{% endblock %}
+{% block content %}<h1>{{ 'Edit' if p and p.id else 'Tambah' }} Barang</h1><div class="card form-w"><form method="post"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<label>Kode</label><input name="kode" value="{{ p.kode if p }}" required>
+<label>Nama barang</label><input name="nama" value="{{ p.nama if p }}" required>
+<label>Merek</label><input name="merek" value="{{ p.merek if p }}">
+<label>Untuk hewan</label><select name="hewan">{% for h in HEWAN %}<option {{ 'selected' if p and p.hewan==h }}>{{ h }}</option>{% endfor %}</select>
+<label>Berat / ukuran</label><input name="berat" value="{{ p.berat if p }}">
+<label>Harga (Rp)</label><input type="number" min="0" name="harga" value="{{ p.harga if p }}" required>
+<label>Stok</label><input type="number" min="0" name="stok" value="{{ p.stok if p }}" required>
+<label>Deskripsi</label><textarea name="deskripsi" rows="3">{{ p.deskripsi if p }}</textarea>
+<p><button class="btn">Simpan</button> <a class="btn sec" href="{{ url_for('products_list') }}">Batal</a></p></form></div>{% endblock %}

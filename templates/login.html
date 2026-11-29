@@ -1,0 +1,6 @@
+{% extends 'base.html' %}{% block title %}Login{% endblock %}
+{% block content %}<div class="card narrow"><h1>🐾 Login PetShop</h1>
+<form method="post"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<label>Username</label><input name="username" required autofocus><label>Password</label><input type="password" name="password" required>
+<p><button class="btn">Masuk</button> <a href="{{ url_for('register') }}">Daftar sebagai pelanggan</a></p></form>
+<hr><p class="mut">Akun demo: admin/admin123 · karyawan/karyawan123 · pelanggan/pelanggan123</p></div>{% endblock %}

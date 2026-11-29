@@ -1,0 +1,6 @@
+{% extends 'base.html' %}{% block title %}Pesanan{% endblock %}
+{% block content %}<h1>Pesanan Pelanggan</h1>
+<form class="bar" method="get"><select name="status" onchange="this.form.submit()"><option value="">Semua status</option>{% for s in STATUS %}<option {{ 'selected' if s==st }}>{{ s }}</option>{% endfor %}</select></form>
+<table><tr><th>Kode</th><th>Pelanggan</th><th>Tanggal</th><th class="r">Total</th><th>Status</th><th></th></tr>
+{% for o in rows %}<tr><td>{{ o.kode }}</td><td>{{ o.pelanggan }}</td><td>{{ o.created_at }}</td><td class="r">{{ o.total|rp }}</td><td><span class="tag st-{{ o.status }}">{{ o.status }}</span></td><td><a class="btn sm" href="{{ url_for('staff_order_detail', oid=o.id) }}">Cek</a></td></tr>
+{% else %}<tr><td colspan="6">Belum ada pesanan.</td></tr>{% endfor %}</table>{% endblock %}

@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#426b4b">
+  <title>{% block title %}{% endblock %} · PetShop</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="nav no-print">
+    <a class="brand" href="/">🐾 PetShop</a>
+    <nav aria-label="Navigasi utama">
+      {% if me %}
+        {% if me.role == 'admin' %}
+          <a href="{{ url_for('admin_dashboard') }}">Dashboard</a>
+          <a href="{{ url_for('users_list') }}">Data User</a>
+          <a href="{{ url_for('emp_list') }}">Data Karyawan</a>
+        {% elif me.role == 'karyawan' %}
+          <a href="{{ url_for('staff_dashboard') }}">Dashboard</a>
+          <a href="{{ url_for('products_list') }}">Data Barang</a>
+          <a href="{{ url_for('staff_orders') }}">Pesanan</a>
+        {% else %}
+          <a href="{{ url_for('shop') }}">Belanja</a>
+          <a href="{{ url_for('cart') }}">Keranjang {% if cart_n %}<span class="badge">{{ cart_n }}</span>{% endif %}</a>
+          <a href="{{ url_for('my_orders') }}">Pesanan Saya</a>
+        {% endif %}
+      {% endif %}
+    </nav>
+    {% if me %}
+      <div class="who">
+        <span>{{ me.nama }}</span>
+        <span class="tag">{{ me.role }}</span>
+        <form class="inline" method="post" action="{{ url_for('logout') }}">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <button class="btn sm sec">Keluar</button>
+        </form>
+      </div>
+    {% endif %}
+  </header>
+  <main>
+    {% for cat, msg in get_flashed_messages(with_categories=true) %}
+      <div class="flash {{ cat }} no-print" role="status">{{ msg }}</div>
+    {% endfor %}
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>
