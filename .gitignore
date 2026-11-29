@@ -6,5 +6,6 @@ petshop.db
 petshop.db-journal
 petshop.db-shm
 petshop.db-wal
-.env
+.env*
 .vercel/
+vercel-credentials.txt
