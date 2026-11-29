@@ -5,13 +5,20 @@ import os, sqlite3, secrets, random
 from datetime import datetime
 from functools import wraps
 from flask import (Flask, g, render_template, request, redirect, url_for,
-                   session, flash, abort)
+                   session, flash, abort, send_from_directory)
 from werkzeug.security import generate_password_hash, check_password_hash
 
 BASE = os.path.dirname(os.path.abspath(__file__))
-DB_PATH = os.environ.get("DB_PATH", os.path.join(BASE, "petshop.db"))
-app = Flask(__name__)
+DB_PATH = os.environ.get(
+    "DB_PATH",
+    "/tmp/petshop.db" if os.environ.get("VERCEL") else os.path.join(BASE, "petshop.db"),
+)
+app = Flask(__name__, static_folder=None)
 app.secret_key = os.environ.get("SECRET_KEY") or secrets.token_hex(32)
+
+@app.route("/static/<path:filename>")
+def static_assets(filename):
+    return send_from_directory(os.path.join(BASE, "public", "static"), filename)
 
 HEWAN = ["Kucing", "Anjing", "Ikan", "Burung", "Hamster", "Kelinci", "Reptil"]
 STATUS = ["Menunggu", "Dikonfirmasi", "Selesai", "Dibatalkan"]

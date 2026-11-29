@@ -44,6 +44,19 @@ GitHub Pages hanya melayani berkas statis dan tidak menjalankan Flask atau SQLit
 
 Layanan web gratis Render memakai filesystem sementara dan tidak mendukung disk persisten; data SQLite dapat hilang ketika aplikasi restart atau deploy ulang. Untuk demo, data awal akan dibuat otomatis. Untuk pemakaian toko sungguhan, gunakan database terkelola yang persisten dan ganti kredensial demo.
 
+## Deploy ke Vercel (demo)
+
+Vercel dapat menjalankan Flask sebagai Python Function. Hubungkan repository `RiantoHarsen/PETSHOP` lewat **Add New → Project** di Vercel; framework dan entrypoint Flask dikenali otomatis.
+
+Atur environment variables di Vercel untuk environment Production (dan Preview bila digunakan):
+
+- `SECRET_KEY`: secret acak yang panjang dan tetap.
+- `ADMIN_PASSWORD`: password admin baru.
+- `STAFF_PASSWORD`: password karyawan baru.
+- `DB_PATH`: `/tmp/petshop.db`.
+
+Vercel hanya menyediakan filesystem tulis sementara di `/tmp`. SQLite di sana cocok untuk demo singkat, tetapi data akun, produk, dan pesanan tidak dijamin bertahan atau konsisten antar-instance. Untuk pemakaian berkelanjutan, pindahkan database ke layanan eksternal yang persisten.
+
 ## Keamanan
 Password di-hash (Werkzeug), query terparameter (anti SQL injection), token CSRF di semua form POST,
 stok dikurangi atomik saat checkout. Ganti `SECRET_KEY` (environment variable) saat dipakai sungguhan.
@@ -52,7 +65,7 @@ stok dikurangi atomik saat checkout. Ganti `SECRET_KEY` (environment variable) s
 ```
 app.py            logika, route, RBAC, skema DB, seed data
 templates/        admin/ staff/ shop/ + login, register, base
-static/style.css
+public/static/style.css
 petshop.db        dibuat otomatis saat pertama dijalankan
 ```
 Tabel: users, employees, products, orders, order_items.

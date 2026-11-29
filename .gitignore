@@ -7,3 +7,4 @@ petshop.db-journal
 petshop.db-shm
 petshop.db-wal
 .env
+.vercel/
