@@ -2,6 +2,7 @@
   "services": {
     "petshop-app": {
       "root": ".",
+      "entrypoint": "app:app",
       "buildCommand": "pip install -r requirements.txt"
     }
   },
